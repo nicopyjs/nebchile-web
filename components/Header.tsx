@@ -25,6 +25,7 @@ const NAV = [
     children: [
       { label: 'Instalaciones', href: '/proyectos/instalaciones' },
       { label: 'Mantenciones', href: '/proyectos/mantenciones' },
+      { label: 'Renovaciones', href: '/proyectos/refacciones' },
       { label: 'Casos de éxito', href: '/casos' },
     ],
   },

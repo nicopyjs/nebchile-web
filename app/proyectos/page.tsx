@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 }
 
 const AREAS = [
+  { title: 'Renovaciones', desc: 'Antes y después de centrales térmicas.', href: '/proyectos/refacciones', image: '/images/refacciones/santa-elena-1722-despues.jpg' },
   { title: 'Instalaciones', desc: 'Climatización en proyectos en construcción.', href: '/proyectos/instalaciones', image: '/images/posts/53049.png' },
   { title: 'Mantenciones', desc: 'Operación y mantención de salas de calderas.', href: '/proyectos/mantenciones', image: '/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.19.56_p._m..jpg' },
 ]
@@ -21,7 +22,7 @@ export default function Proyectos() {
     <>
       <PageHeader eyebrow="Portafolio" title="Nuestros proyectos" subtitle="Edificios donde instalamos, renovamos y mantenemos sistemas de climatización." image="/images/posts/53049.png" />
       <section className="py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
           {AREAS.map((a, i) => (
             <Reveal key={a.href} delay={i * 120}>
               <Link href={a.href} className="group relative block h-[420px] rounded-3xl overflow-hidden bg-black">

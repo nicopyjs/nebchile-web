@@ -5,6 +5,10 @@ import ServiceHero from '@/components/services/ServiceHero'
 import ServiceFeaturePoints from '@/components/services/ServiceFeaturePoints'
 import ServiceQuote from '@/components/services/ServiceQuote'
 import ServiceCta from '@/components/services/ServiceCta'
+import Link from 'next/link'
+import Icon from '@/components/Icon'
+import RefaccionCard from '@/components/proyectos/RefaccionCard'
+import { REFACCIONES, TOTAL_FINALIZADAS } from '@/lib/refacciones'
 
 export const metadata: Metadata = {
   title: 'Renovación de Centrales Térmicas',
@@ -35,7 +39,7 @@ export default function RenovacionCentralesTermicas() {
         titleStart="Renovación de"
         titleGold="Centrales Térmicas"
         subtitle="Renovamos tu central térmica con la mejor tecnología del mercado, respaldados por marcas reconocidas y un departamento de Ingeniería y Montaje especializado."
-        image="/images/general/nebchile-servicios-9.jpg"
+        image="/images/refacciones/tarapaca-1331-despues.jpg"
       />
       <ServiceFeaturePoints items={FEATURE_POINTS} />
 
@@ -71,6 +75,29 @@ export default function RenovacionCentralesTermicas() {
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ANTES Y DESPUÉS */}
+      <section className="py-20 lg:py-24 bg-white dark:bg-neb-dark-bg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="mb-12 max-w-2xl">
+            <div className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em] mb-4">Antes y después</div>
+            <h2 className="text-3xl lg:text-4xl font-bold text-neb-black dark:text-white leading-tight">Salas de calderas que renovamos.</h2>
+          </Reveal>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {REFACCIONES.slice(0, 6).map((r, i) => (
+              <Reveal key={r.slug} delay={(i % 3) * 100}>
+                <RefaccionCard p={r} />
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link href="/proyectos/refacciones" className="inline-flex items-center gap-3 rounded-full bg-neb-gold px-7 py-4 font-semibold text-neb-black hover:bg-neb-gold-light transition-colors">
+              Ver las {TOTAL_FINALIZADAS} renovaciones
+              <Icon name="arrow" />
+            </Link>
+          </div>
         </div>
       </section>
 
