@@ -1,249 +1,68 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
+import PageHeader from '@/components/PageHeader'
 import Reveal from '@/components/Reveal'
-import AnimatedCounter from '@/components/AnimatedCounter'
-import AnimatedProgress from '@/components/proyectos/AnimatedProgress'
+import ObraCard from '@/components/proyectos/ObraCard'
+import { EN_EJECUCION, EN_EJECUCION_SIN_FOTO, FINALIZADAS, FINALIZADAS_SIN_FOTO, type Obra } from '@/lib/instalaciones'
 
 export const metadata: Metadata = {
   title: 'Proyectos de Instalación',
   description:
-    'Obras en las que NEB Chile está instalando sistemas de climatización: edificios residenciales y comerciales en construcción.',
+    'Obras en las que NEB Chile instala sistemas de climatización: edificios residenciales y comerciales.',
 }
 
-const PROYECTOS = [
-  { nombre: 'VESPUCIO MACUL TORRE E', constructora: 'Santolaya', pisos: '23 + cubierta + 2 subt.', deptos: '247', avance: '94', sistemas: 'Extracción de baños, extracción de subterráneos y presurización.', img: '/images/general/VESPUCIO-MACUL-TORRE-E-1.jpg' },
-  { nombre: 'BUZETA', constructora: 'Santolaya', pisos: '19 + cubierta + 2 subt.', deptos: '234', avance: '80', sistemas: 'Extracción de baños, cocinas, subterráneos y presurización.', img: '/images/general/BUZETA.jpg' },
-  { nombre: 'ARGOMEDO', constructora: 'Santa Fe', pisos: '12 + cubierta + 2 subt.', deptos: '177', avance: '85', sistemas: 'Extracción de baños, cocinas, subterráneos y presurización.', img: '/images/general/ARGOMEDO.jpg' },
-  { nombre: 'COLÓN', constructora: 'Santa Fe', pisos: '14 + cubierta + 3 subt.', deptos: '52', avance: '82', sistemas: 'Extracción y presurización + calefacción a 1 departamento.', img: '/images/general/COLON.jpg' },
-  { nombre: 'LAS TRANQUERAS', constructora: 'Santolaya', pisos: '9 + cubierta + 4 subt.', deptos: '95', avance: '71.4', sistemas: 'Extracción de baños, cocinas, subterráneos y presurización.', img: '/images/general/LAS-TRANQUERAS.jpg' },
-]
-
-const PROYECTOS_OTROS = [
-  { nombre: 'SANTA CRISTINA', img: '/images/general/SANTA-CRISTINA.jpg' },
-  { nombre: 'LINCOYÁN', img: '/images/general/LINCOYAN-2.jpg' },
-  { nombre: 'CHRISTIENSEN', img: '/images/general/CHRISTIENSEN.jpg' },
-  { nombre: 'ECO QUILÍN I', img: '/images/general/ECO-QUILIN-I.jpg' },
-]
+const TODAS = [...EN_EJECUCION, ...EN_EJECUCION_SIN_FOTO, ...FINALIZADAS, ...FINALIZADAS_SIN_FOTO]
 
 const STATS = [
-  { value: 9, suffix: '', label: 'Obras en cartera' },
-  { value: 805, suffix: '+', label: 'Departamentos' },
-  { value: 82, suffix: '%', label: 'Avance promedio' },
-  { value: 5, suffix: '', label: 'Sistemas por obra' },
+  { value: EN_EJECUCION.length + EN_EJECUCION_SIN_FOTO.length, label: 'Obras adjudicadas y en ejecución' },
+  { value: FINALIZADAS.length + FINALIZADAS_SIN_FOTO.length, label: 'Obras finalizadas' },
+  { value: new Set(TODAS.map((o) => o.constructora)).size, label: 'Constructoras' },
 ]
+
+function Seccion({ id, titulo, obras, otras }: { id: string; titulo: string; obras: Obra[]; otras: { nombre: string; constructora: string }[] }) {
+  return (
+    <section id={id} className="py-16 lg:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="mb-10 text-3xl lg:text-4xl font-bold text-neb-black dark:text-white">{titulo}</h2>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {obras.map((o, i) => (
+            <Reveal key={o.nombre} delay={(i % 3) * 100}>
+              <ObraCard obra={o} />
+            </Reveal>
+          ))}
+        </div>
+        <ul className="mt-10 flex flex-wrap gap-3">
+          {otras.map((o) => (
+            <li key={o.nombre} className="rounded-full border border-gray-300 dark:border-white/15 px-5 py-2.5 text-sm text-gray-700 dark:text-gray-200">
+              {o.nombre} <span className="text-gray-500 dark:text-gray-400">· {o.constructora}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
 
 export default function ProyectosInstalaciones() {
   return (
     <>
-      {/* HERO */}
-      <section className="relative bg-neb-black text-white overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/general/nebchile-servicios-6.jpg"
-            alt="Proyectos de Instalación NEB Chile"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover hero-bg-anim"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
-        </div>
-        <div className="absolute -bottom-20 -right-20 w-[420px] h-[420px] rounded-full bg-neb-gold/10 blur-3xl pointer-events-none" />
+      <PageHeader eyebrow="Portafolio" title="Proyectos de instalación" subtitle="Climatización en edificios en construcción: extracción, presurización y calefacción." image="/images/general/nebchile-servicios-6.jpg" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[480px] md:h-[560px] lg:h-[620px] flex flex-col justify-center">
-          <Reveal className="mb-8">
-            <nav className="flex items-center gap-3 text-sm text-gray-400">
-              <Link href="/" className="hover:text-neb-gold transition-colors">Home</Link>
-              <span className="text-gray-600">/</span>
-              <span className="text-gray-400">Proyectos</span>
-              <span className="text-gray-600">/</span>
-              <span className="text-neb-gold">Instalaciones</span>
-            </nav>
-          </Reveal>
-          <Reveal delay={100}>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neb-gold/15 border border-neb-gold/30 text-neb-gold text-xs font-semibold uppercase tracking-wider mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-neb-gold animate-pulse" />
-              Obras activas
+      <section className="bg-neb-black text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-3 gap-8 text-center">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <div className="text-5xl font-extrabold text-neb-gold tabular-nums mb-2">{s.value}</div>
+              <div className="text-sm uppercase tracking-wider text-gray-400">{s.label}</div>
             </div>
-          </Reveal>
-          <Reveal delay={200}>
-            <h1
-              className="text-5xl lg:text-7xl font-extrabold leading-[1.02] mb-6 tracking-tight"
-              style={{ textWrap: 'balance' } as React.CSSProperties}
-            >
-              Proyectos de <span className="text-neb-gold">Instalación</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={320}>
-            <p className="text-xl text-gray-300 max-w-2xl leading-relaxed">
-              NEB se caracteriza por siempre entregar el mejor servicio. Estas son las obras en
-              las que estamos trabajando hoy.
-            </p>
-          </Reveal>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-neb-gold/60 to-transparent" />
-      </section>
-
-      {/* STATS */}
-      <section className="relative py-16 lg:py-20 bg-neb-black text-white overflow-hidden">
-        <div className="absolute inset-0 pattern-grid-dark pointer-events-none" />
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-neb-gold/10 blur-3xl pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6">
-            {STATS.map((s, i) => (
-              <Reveal key={s.label} delay={i * 100} className="text-center lg:text-left">
-                <div className="text-5xl lg:text-6xl font-extrabold text-neb-gold tabular-nums leading-none mb-3 tracking-tight">
-                  <AnimatedCounter to={s.value} suffix={s.suffix} />
-                </div>
-                <div className="text-sm uppercase tracking-wider text-gray-400 font-medium">
-                  {s.label}
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* FEATURED PROJECTS */}
-      <section className="relative py-24 lg:py-28 bg-gray-50 dark:bg-neb-dark-surface overflow-hidden">
-        <div className="absolute inset-0 pattern-grid-dark opacity-50 dark:opacity-100 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-14 max-w-2xl">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
-                Obras en ejecución
-              </span>
-            </div>
-            <h2
-              className="text-3xl lg:text-4xl font-bold text-neb-black dark:text-white leading-tight"
-              style={{ textWrap: 'balance' } as React.CSSProperties}
-            >
-              Edificios donde NEB está instalando hoy.
-            </h2>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-            {PROYECTOS.map((p, i) => (
-              <Reveal key={p.nombre} delay={(i % 3) * 100}>
-                <div className="card-lift bg-white dark:bg-neb-black rounded-2xl overflow-hidden border border-gray-200 dark:border-neb-dark-border hover:border-neb-gold dark:hover:border-neb-gold hover:shadow-2xl dark:hover:shadow-neb-gold/10 group h-full flex flex-col">
-                  <div className="relative h-56 overflow-hidden bg-black">
-                    <Image
-                      src={p.img}
-                      alt={p.nombre}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                      className="img-zoom object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-                    <span className="absolute top-4 left-4 text-[10px] font-mono text-white bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-md tracking-[0.15em]">
-                      OBRA / {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="absolute top-4 right-4 text-[10px] font-bold uppercase bg-neb-gold text-neb-black px-2.5 py-1 rounded-md tracking-wider">
-                      {p.constructora}
-                    </span>
-                    <h3
-                      className="absolute bottom-4 left-5 right-5 text-xl lg:text-2xl font-extrabold text-white leading-tight"
-                      style={{ textWrap: 'balance' } as React.CSSProperties}
-                    >
-                      {p.nombre}
-                    </h3>
-                  </div>
-
-                  <div className="p-6 lg:p-7 flex-1 flex flex-col">
-                    <div className="grid grid-cols-2 gap-4 mb-6">
-                      <div>
-                        <div className="text-[10px] uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1.5 font-semibold">
-                          Pisos
-                        </div>
-                        <div className="text-sm font-bold text-neb-black dark:text-white leading-tight">
-                          {p.pisos}
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-[10px] uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1.5 font-semibold">
-                          Departamentos
-                        </div>
-                        <div className="text-3xl font-extrabold text-neb-gold-ink dark:text-neb-gold tabular-nums leading-none">
-                          {p.deptos}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mb-5">
-                      <div className="flex items-center justify-between mb-2.5">
-                        <span className="text-[10px] uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 font-semibold">
-                          Avance
-                        </span>
-                        <span className="text-sm font-bold text-neb-gold-ink dark:text-neb-gold tabular-nums">{p.avance}%</span>
-                      </div>
-                      <AnimatedProgress value={parseFloat(p.avance)} delay={i * 80} />
-                    </div>
-
-                    <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mt-auto pt-4 border-t border-gray-100 dark:border-neb-dark-border">
-                      <span className="font-semibold text-neb-black dark:text-gray-300">Sistemas: </span>
-                      {p.sistemas}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* OTROS PROYECTOS */}
-      <section className="relative py-24 lg:py-28 bg-white dark:bg-neb-dark-bg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-14 flex items-end justify-between flex-wrap gap-4">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-8 h-px bg-neb-gold" />
-                <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
-                  En cartera
-                </span>
-              </div>
-              <h2
-                className="text-3xl lg:text-4xl font-bold text-neb-black dark:text-white"
-                style={{ textWrap: 'balance' } as React.CSSProperties}
-              >
-                Otras obras en agenda
-              </h2>
-            </div>
-            <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md">
-              Proyectos en planificación o etapa inicial. Pronto agregaremos su ficha técnica.
-            </p>
-          </Reveal>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-            {PROYECTOS_OTROS.map((p, i) => (
-              <Reveal key={p.nombre} delay={i * 80}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl card-lift group bg-black border border-gray-200 dark:border-neb-dark-border hover:border-neb-gold">
-                  <Image
-                    src={p.img}
-                    alt={p.nombre}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, 50vw"
-                    className="img-zoom object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                  <span className="absolute top-3 left-3 text-[10px] font-mono text-neb-gold tracking-[0.18em]">
-                    OBRA / {String(i + 6).padStart(2, '0')}
-                  </span>
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <h4 className="text-base lg:text-lg font-extrabold text-white leading-tight mb-2">
-                      {p.nombre}
-                    </h4>
-                    <span className="block h-px w-8 group-hover:w-16 bg-neb-gold transition-all duration-500" />
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Seccion id="en-ejecucion" titulo="En ejecución" obras={EN_EJECUCION} otras={EN_EJECUCION_SIN_FOTO} />
+      <div className="bg-gray-50 dark:bg-neb-dark-surface">
+        <Seccion id="finalizadas" titulo="Obras finalizadas" obras={FINALIZADAS} otras={FINALIZADAS_SIN_FOTO} />
+      </div>
 
       {/* CTA */}
       <section className="relative py-24 lg:py-32 bg-neb-gold text-neb-black overflow-hidden">
