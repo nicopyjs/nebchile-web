@@ -3,11 +3,18 @@ import Link from 'next/link'
 import Image from 'next/image'
 import PageHeader from '@/components/PageHeader'
 import Icon from '@/components/Icon'
+import NoticiasList from '@/components/NoticiasList'
 import { getPosts, formatDate } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: 'Noticias',
   description: 'Últimas noticias, proyectos y guías de NEB Chile.',
+}
+
+function categoria(slug: string) {
+  if (/^(neb-educa|guia-|que-es-)/.test(slug)) return 'NEB Educa'
+  if (/^(espiritu-|tiki-|primeros-|liderazgo|la-prevencion|la-razon|consolidacion|desarrollo|asi-vemos|nuevos-conocimientos)|capacitacion|capacitaciones|celebra|administracion|administración|planeta|alianza/.test(slug)) return 'Equipo'
+  return 'Proyectos'
 }
 
 export default function Noticias() {
@@ -33,22 +40,7 @@ export default function Noticias() {
           </Link>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {resto.map((post) => (
-            <Link key={post.slug} href={`/noticias/${post.slug}`} className="group card-lift flex flex-col rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 bg-white dark:bg-neb-dark-surface hover:border-neb-gold hover:shadow-2xl">
-              <div className="relative aspect-[4/3] overflow-hidden bg-neb-black">
-                {post.featuredImage && <Image src={post.featuredImage} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="img-zoom object-cover" />}
-              </div>
-              <div className="p-6 flex flex-col flex-1">
-                {post.date && <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">{formatDate(post.date)}</p>}
-                <h2 className="font-bold text-lg leading-snug text-gray-900 dark:text-gray-100 line-clamp-3 mb-5">{post.title}</h2>
-                <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-neb-gold-ink dark:text-neb-gold">
-                  Leer más <Icon name="arrow" className="w-4 h-4 arrow-slide" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <NoticiasList posts={resto.map(({ slug, title, date, featuredImage }) => ({ slug, title, date, featuredImage, category: categoria(slug) }))} />
       </div>
     </>
   )

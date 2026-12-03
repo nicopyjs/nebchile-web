@@ -28,7 +28,7 @@ export default function ServiceQuote({ prefix, highlight, suffix = '', bg = 'lig
             className="text-2xl lg:text-3xl font-medium text-neb-black dark:text-white leading-snug"
             style={{ textWrap: 'balance' } as React.CSSProperties}
           >
-            {prefix} <span className="text-neb-gold font-bold">{highlight}</span>
+            {prefix} <span className="text-neb-gold-ink dark:text-neb-gold font-bold">{highlight}</span>
             {suffix}
           </p>
         </Reveal>

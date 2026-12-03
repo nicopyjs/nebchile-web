@@ -47,7 +47,7 @@ export default function RenovacionCentralesTermicas() {
             <div className="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white dark:bg-neb-black border border-gray-200 dark:border-neb-dark-border rounded-3xl p-8 lg:p-12 overflow-hidden shadow-sm">
               <div className="absolute -right-20 -top-20 w-[280px] h-[280px] rounded-full bg-neb-gold/10 blur-3xl pointer-events-none" />
               <div className="md:col-span-5 relative">
-                <div className="text-7xl lg:text-8xl font-extrabold text-neb-gold tabular-nums leading-none mb-2">
+                <div className="text-7xl lg:text-8xl font-extrabold text-neb-gold-ink dark:text-neb-gold tabular-nums leading-none mb-2">
                   <AnimatedCounter to={37} suffix="%" />
                 </div>
                 <div className="text-sm uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">
@@ -55,7 +55,7 @@ export default function RenovacionCentralesTermicas() {
                 </div>
               </div>
               <div className="md:col-span-7 relative">
-                <div className="text-xs font-bold uppercase tracking-[0.2em] text-neb-gold mb-3">
+                <div className="text-xs font-bold uppercase tracking-[0.2em] text-neb-gold-ink dark:text-neb-gold mb-3">
                   Caso real
                 </div>
                 <h3
@@ -80,7 +80,7 @@ export default function RenovacionCentralesTermicas() {
           <Reveal className="mb-14 max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
+              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
                 Por qué renovar
               </span>
             </div>

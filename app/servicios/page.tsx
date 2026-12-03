@@ -152,7 +152,7 @@ export default function Servicios() {
           <Reveal className="mb-20 max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
+              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
                 Áreas de especialidad
               </span>
             </div>
@@ -203,7 +203,7 @@ export default function Servicios() {
                           className="text-3xl lg:text-4xl font-extrabold text-neb-black dark:text-white leading-tight mb-5"
                           style={{ textWrap: 'balance' } as React.CSSProperties}
                         >
-                          {s.titleStart} <span className="text-neb-gold">{s.titleGold}</span>
+                          {s.titleStart} <span className="text-neb-gold-ink dark:text-neb-gold">{s.titleGold}</span>
                         </h3>
                         <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
                           {s.desc}
@@ -215,13 +215,13 @@ export default function Servicios() {
                               key={it}
                               className="text-sm text-gray-700 dark:text-gray-300 flex items-start gap-3"
                             >
-                              <span className="text-neb-gold flex-shrink-0 mt-0.5 font-bold">✓</span>
+                              <span className="text-neb-gold-ink dark:text-neb-gold flex-shrink-0 mt-0.5 font-bold">✓</span>
                               <span>{it}</span>
                             </li>
                           ))}
                         </ul>
 
-                        <div className="inline-flex items-center gap-2 text-sm font-bold text-neb-gold">
+                        <div className="inline-flex items-center gap-2 text-sm font-bold text-neb-gold-ink dark:text-neb-gold">
                           <span className="gold-underline">Conocer este servicio</span>
                           <span className="arrow-slide inline-block">→</span>
                         </div>
@@ -248,7 +248,7 @@ export default function Servicios() {
               style={{ textWrap: 'balance' } as React.CSSProperties}
             >
               NEB se caracteriza por siempre entregar{' '}
-              <span className="text-neb-gold font-bold">el mejor servicio</span>, desde la asesoría
+              <span className="text-neb-gold-ink dark:text-neb-gold font-bold">el mejor servicio</span>, desde la asesoría
               hasta entregar informes claros y precisos. Cada cliente merece un trato preferencial.
             </p>
           </Reveal>

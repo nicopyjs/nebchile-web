@@ -18,6 +18,7 @@ const SERVICES = [
 const COMPANY = [
   ['Quiénes Somos', '/quienes-somos'],
   ['Proyectos', '/proyectos'],
+  ['Casos de éxito', '/casos'],
   ['Noticias', '/noticias'],
   ['Contacto', '/contacto'],
   ['Política de Privacidad', '/politica-de-privacidad'],

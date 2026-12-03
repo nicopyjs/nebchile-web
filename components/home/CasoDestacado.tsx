@@ -13,7 +13,7 @@ export default function CasoDestacado() {
           </div>
         </Reveal>
         <Reveal delay={120}>
-          <p className="flex items-center gap-3 text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em] mb-4">
+          <p className="flex items-center gap-3 text-neb-gold-ink dark:text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em] mb-4">
             <span className="w-8 h-px bg-neb-gold" />
             Caso de éxito · Santos Dumont
           </p>

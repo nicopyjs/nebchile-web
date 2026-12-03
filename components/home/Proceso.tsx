@@ -14,7 +14,7 @@ export default function Proceso() {
       <div className="absolute inset-0 pattern-grid-dark pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl mb-14">
-          <p className="flex items-center gap-3 text-neb-gold text-xs font-bold uppercase tracking-[0.2em] mb-4">
+          <p className="flex items-center gap-3 text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em] mb-4">
             <span className="w-8 h-px bg-neb-gold" />
             Cómo trabajamos
           </p>

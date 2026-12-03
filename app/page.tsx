@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import HeroCarousel from '@/components/HeroCarousel'
-import ValueProps from '@/components/home/ValueProps'
+import Testimonios from '@/components/home/Testimonios'
 import StatsStrip from '@/components/home/StatsStrip'
 import ServiciosGrid from '@/components/home/ServiciosGrid'
 import NoticiasGrid from '@/components/home/NoticiasGrid'
@@ -23,8 +23,8 @@ export default function Home() {
       <Marcas />
       <ServiciosGrid />
       <CasoDestacado />
+      <Testimonios />
       <Proceso />
-      <ValueProps />
       <NoticiasGrid />
       <CtaFinal />
     </>

@@ -28,7 +28,7 @@ const SLIDES: Slide[] = [
     desc: 'El cambio de la sala de calderas de Santos Dumont demostró cómo una renovación bien diseñada mejora eficiencia y reduce costos.',
     image:
       '/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.19.56_p._m..jpg',
-    primary: { label: 'Ver casos', href: '/proyectos/mantenciones' },
+    primary: { label: 'Ver casos', href: '/casos' },
     secondary: { label: 'Renovaciones', href: '/servicios/renovacion-de-centrales-termicas' },
   },
   {

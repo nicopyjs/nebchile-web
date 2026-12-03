@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function renderBlock(block: PostBlock, idx: number) {
   const text = block.text
   switch (block.type) {
-    case 'h2': return <h2 key={idx} className="text-2xl font-bold text-neb-gold mt-8 mb-4">{text}</h2>
-    case 'h3': return <h3 key={idx} className="text-xl font-semibold text-neb-gold mt-6 mb-3">{text}</h3>
+    case 'h2': return <h2 key={idx} className="text-2xl font-bold text-neb-gold-ink dark:text-neb-gold mt-8 mb-4">{text}</h2>
+    case 'h3': return <h3 key={idx} className="text-xl font-semibold text-neb-gold-ink dark:text-neb-gold mt-6 mb-3">{text}</h3>
     case 'h4': return <h4 key={idx} className="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-4 mb-2">{text}</h4>
     case 'li': return (
       <li key={idx} className="flex items-start gap-2 text-gray-700 dark:text-gray-300 leading-relaxed">

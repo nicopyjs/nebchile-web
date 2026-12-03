@@ -18,12 +18,12 @@ body {
 }
 
 /* Prose helpers (existentes) */
-.prose h2 { @apply text-2xl font-bold text-neb-gold mt-8 mb-4; }
-.prose h3 { @apply text-xl font-semibold text-neb-gold mt-6 mb-3; }
+.prose h2 { @apply text-2xl font-bold text-neb-gold-ink dark:text-neb-gold mt-8 mb-4; }
+.prose h3 { @apply text-xl font-semibold text-neb-gold-ink dark:text-neb-gold mt-6 mb-3; }
 .prose p { @apply text-gray-700 dark:text-gray-300 leading-relaxed mb-4; }
 .prose ul { @apply list-disc list-inside space-y-2 mb-4 text-gray-700 dark:text-gray-300; }
 .prose ol { @apply list-decimal list-inside space-y-2 mb-4 text-gray-700 dark:text-gray-300; }
-.prose a { @apply text-neb-gold underline; }
+.prose a { @apply text-neb-gold-ink dark:text-neb-gold underline; }
 .prose strong { @apply font-semibold text-gray-900 dark:text-white; }
 
 /* ============================================================

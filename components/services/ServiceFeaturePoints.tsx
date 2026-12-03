@@ -18,7 +18,7 @@ export default function ServiceFeaturePoints({ items }: Props) {
                   <span className="w-2 h-2 bg-neb-gold rounded-sm" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-[0.2em] text-neb-gold mb-1.5">
+                  <div className="text-xs font-bold uppercase tracking-[0.2em] text-neb-gold-ink dark:text-neb-gold mb-1.5">
                     {f.kicker}
                   </div>
                   <p className="text-base lg:text-lg text-gray-700 dark:text-gray-300 leading-snug">

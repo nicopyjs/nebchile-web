@@ -22,7 +22,7 @@ export default function ServiceItemsGrid({ eyebrow, title, prefix, items }: Prop
         <Reveal className="mb-14 max-w-2xl">
           <div className="flex items-center gap-3 mb-4">
             <span className="w-8 h-px bg-neb-gold" />
-            <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
+            <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
               {eyebrow}
             </span>
           </div>
@@ -38,7 +38,7 @@ export default function ServiceItemsGrid({ eyebrow, title, prefix, items }: Prop
           {items.map((item, i) => (
             <Reveal key={item.label} delay={(i % 3) * 100}>
               <div className="relative card-lift bg-white dark:bg-neb-black rounded-2xl p-8 lg:p-10 border border-gray-200 dark:border-neb-dark-border hover:border-neb-gold dark:hover:border-neb-gold hover:shadow-2xl dark:hover:shadow-neb-gold/10 group overflow-hidden h-full flex flex-col items-center text-center min-h-[320px]">
-                <span className="absolute top-5 left-6 text-[10px] font-mono text-neb-gold tracking-[0.18em]">
+                <span className="absolute top-5 left-6 text-[10px] font-mono text-neb-gold-ink dark:text-neb-gold tracking-[0.18em]">
                   {prefix} / {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="absolute -bottom-8 -right-3 text-[150px] lg:text-[180px] font-extrabold num-outline opacity-[0.12] group-hover:opacity-30 transition-opacity duration-500 leading-none select-none pointer-events-none">

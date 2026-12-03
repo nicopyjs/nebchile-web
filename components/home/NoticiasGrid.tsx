@@ -13,7 +13,7 @@ export default function NoticiasGrid() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">Noticias</span>
+              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">Noticias</span>
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-neb-black dark:text-white">Lo último de NEB Chile</h2>
           </div>
@@ -56,7 +56,7 @@ export default function NoticiasGrid() {
                   >
                     {post.title}
                   </h3>
-                  <div className="inline-flex items-center gap-2 text-sm text-neb-gold font-semibold">
+                  <div className="inline-flex items-center gap-2 text-sm text-neb-gold-ink dark:text-neb-gold font-semibold">
                     <span className="gold-underline">Leer más</span>
                     <span className="arrow-slide inline-block">→</span>
                   </div>

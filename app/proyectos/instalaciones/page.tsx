@@ -40,7 +40,7 @@ export default function ProyectosInstalaciones() {
       <section className="relative bg-neb-black text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/general/nebchile-instalaciones.jpg"
+            src="/images/general/nebchile-servicios-6.jpg"
             alt="Proyectos de Instalación NEB Chile"
             fill
             priority
@@ -113,7 +113,7 @@ export default function ProyectosInstalaciones() {
           <Reveal className="mb-14 max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
+              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
                 Obras en ejecución
               </span>
             </div>
@@ -166,7 +166,7 @@ export default function ProyectosInstalaciones() {
                         <div className="text-[10px] uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1.5 font-semibold">
                           Departamentos
                         </div>
-                        <div className="text-3xl font-extrabold text-neb-gold tabular-nums leading-none">
+                        <div className="text-3xl font-extrabold text-neb-gold-ink dark:text-neb-gold tabular-nums leading-none">
                           {p.deptos}
                         </div>
                       </div>
@@ -177,7 +177,7 @@ export default function ProyectosInstalaciones() {
                         <span className="text-[10px] uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 font-semibold">
                           Avance
                         </span>
-                        <span className="text-sm font-bold text-neb-gold tabular-nums">{p.avance}%</span>
+                        <span className="text-sm font-bold text-neb-gold-ink dark:text-neb-gold tabular-nums">{p.avance}%</span>
                       </div>
                       <AnimatedProgress value={parseFloat(p.avance)} delay={i * 80} />
                     </div>
@@ -201,7 +201,7 @@ export default function ProyectosInstalaciones() {
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-8 h-px bg-neb-gold" />
-                <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
+                <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
                   En cartera
                 </span>
               </div>

@@ -40,7 +40,7 @@ export default function ServiciosGrid() {
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">Servicios</span>
+              <span className="text-neb-gold-ink dark:text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">Servicios</span>
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-neb-black dark:text-white leading-tight">
               Soluciones integrales en climatización

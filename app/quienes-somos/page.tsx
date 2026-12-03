@@ -29,8 +29,8 @@ const STATS = [
   { value: 100, suffix: '%', label: 'Personal certificado SEC' },
 ]
 
-const TEAM_HERO = '/images/general/nebchile-nosotros-OK.jpg'
-const LEADER_PHOTO = '/images/general/nebchile-heads-1.jpg'
+const TEAM_HERO = '/images/posts/53049.png'
+const WORK_COLLAGE = '/images/general/nebchile-nosotros-OK.jpg'
 const SEC_BADGE =
   '/images/general/nebchile-SEC-300x300.jpg'
 
@@ -51,7 +51,7 @@ export default function QuienesSomos() {
             style={{ objectPosition: 'center 25%' }}
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/10" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
         </div>
         <div className="absolute -bottom-20 -right-20 w-[420px] h-[420px] rounded-full bg-neb-gold/10 blur-3xl pointer-events-none" />
@@ -91,7 +91,7 @@ export default function QuienesSomos() {
             <Reveal className="lg:col-span-7">
               <div className="flex items-center gap-3 mb-5">
                 <span className="w-8 h-px bg-neb-gold" />
-                <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
+                <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
                   Nuestra historia
                 </span>
               </div>
@@ -124,18 +124,14 @@ export default function QuienesSomos() {
               <div className="relative flex flex-col items-center lg:items-end">
                 <div className="absolute -top-6 -left-6 lg:left-6 w-32 h-32 pattern-dots opacity-40 dark:opacity-25 pointer-events-none" />
 
-                <div className="relative">
-                  <div className="absolute -inset-3 rounded-full border-2 border-neb-gold/40" />
-                  <div className="absolute -inset-6 rounded-full border border-neb-gold/15" />
-                  <div className="relative w-64 h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden ring-4 ring-neb-gold shadow-2xl">
-                    <Image
-                      src={LEADER_PHOTO}
-                      alt="Equipo NEB Chile"
-                      fill
-                      sizes="288px"
-                      className="object-cover"
-                    />
-                  </div>
+                <div className="relative w-full max-w-sm aspect-[14/15] rounded-3xl overflow-hidden bg-white border border-gray-200 dark:border-transparent shadow-2xl">
+                  <Image
+                    src={WORK_COLLAGE}
+                    alt="Equipo NEB Chile trabajando en obra y salas de calderas"
+                    fill
+                    sizes="(min-width: 640px) 384px, 100vw"
+                    className="object-cover"
+                  />
                 </div>
 
                 <div className="mt-10 flex items-center gap-4 bg-gray-50 dark:bg-neb-black border border-gray-200 dark:border-neb-dark-border rounded-xl p-4 pr-6 shadow-sm">
@@ -149,7 +145,7 @@ export default function QuienesSomos() {
                     />
                   </div>
                   <div className="leading-tight">
-                    <div className="text-[10px] uppercase tracking-[0.18em] text-neb-gold font-bold mb-1">
+                    <div className="text-[10px] uppercase tracking-[0.18em] text-neb-gold-ink dark:text-neb-gold-ink dark:text-neb-gold font-bold mb-1">
                       Certificación
                     </div>
                     <div className="font-bold text-neb-black dark:text-white">
@@ -198,7 +194,7 @@ export default function QuienesSomos() {
           <Reveal className="mb-14 text-center">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
+              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
                 Propósito
               </span>
               <span className="w-8 h-px bg-neb-gold" />
@@ -265,7 +261,7 @@ export default function QuienesSomos() {
           <Reveal className="text-center mb-16">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
+              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
                 Aliados
               </span>
               <span className="w-8 h-px bg-neb-gold" />

@@ -114,7 +114,7 @@ export default function MantencionesFilter({ proyectos }: Props) {
                 </h3>
                 {p.direccion && (
                   <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 flex items-start gap-1.5">
-                    <span className="text-neb-gold mt-0.5 flex-shrink-0">▸</span>
+                    <span className="text-neb-gold-ink dark:text-neb-gold mt-0.5 flex-shrink-0">▸</span>
                     {p.direccion}
                   </p>
                 )}
@@ -126,7 +126,7 @@ export default function MantencionesFilter({ proyectos }: Props) {
                         key={s}
                         className="text-xs text-gray-700 dark:text-gray-300 flex items-start gap-2 leading-snug"
                       >
-                        <span className="text-neb-gold flex-shrink-0 mt-0.5 font-bold">✓</span>
+                        <span className="text-neb-gold-ink dark:text-neb-gold flex-shrink-0 mt-0.5 font-bold">✓</span>
                         <span>{s}</span>
                       </li>
                     ))}

@@ -44,7 +44,7 @@ export default function ProyectosMantenciones() {
       <section className="relative bg-neb-black text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/general/BANNERS_HEAD-5.jpg"
+            src="/images/general/nebchile-servicios-9.jpg"
             alt="Proyectos de Mantención NEB Chile"
             fill
             priority
@@ -117,7 +117,7 @@ export default function ProyectosMantenciones() {
           <Reveal className="mb-10 max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
+              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">
                 En servicio
               </span>
             </div>
