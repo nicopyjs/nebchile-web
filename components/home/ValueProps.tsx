@@ -5,21 +5,21 @@ const VALUE_PROPS = [
   {
     num: '01',
     title: '¿QUÉ HACEMOS?',
-    desc: 'Aseguramos que tu Caldera esté en las Mejores Condiciones. Instalación, mantención y renovación de sistemas de climatización.',
+    desc: 'Mantenemos tu caldera en las mejores condiciones. Instalación, mantención y renovación de sistemas de climatización.',
     href: '/servicios',
     cta: 'Ver servicios',
   },
   {
     num: '02',
     title: '¿QUIÉNES SOMOS?',
-    desc: 'Somos Ingenieros Expertos en Climatización y Calderas, con años de experiencia en el rubro.',
+    desc: 'Somos ingenieros expertos en climatización y calderas, con años de experiencia en el rubro.',
     href: '/quienes-somos',
     cta: 'Conoce al equipo',
   },
   {
     num: '03',
     title: '¿POR QUÉ NEB?',
-    desc: 'Mejoramos la Calidad y Eficiencia, con Costos y Plazos Certeros. Tu aliado técnico de confianza.',
+    desc: 'Mejoramos la calidad y la eficiencia, con costos y plazos certeros. Tu aliado técnico de confianza.',
     href: '/contacto',
     cta: 'Habla con nosotros',
   },
@@ -66,7 +66,7 @@ export default function ValueProps() {
                 </h3>
                 <p className="relative text-gray-600 dark:text-gray-400 leading-relaxed mb-8">{item.desc}</p>
 
-                <div className="relative inline-flex items-center gap-2 text-sm font-semibold text-neb-gold">
+                <div className="relative inline-flex items-center gap-2 text-sm font-semibold text-neb-gold-ink dark:text-neb-gold">
                   <span className="gold-underline">{item.cta}</span>
                   <span className="arrow-slide inline-block">→</span>
                 </div>

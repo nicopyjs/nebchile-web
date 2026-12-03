@@ -1,80 +1,80 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import Icon, { type IconName } from './Icon'
+
+const CONTACT: { icon: IconName; label: string; href: string }[] = [
+  { icon: 'mail', label: 'servicios@nebchile.cl', href: 'mailto:servicios@nebchile.cl' },
+  { icon: 'phone', label: '+56 9 6494 1468', href: 'tel:+56964941468' },
+  { icon: 'chat', label: 'WhatsApp', href: 'https://wa.me/56964941468' },
+]
+
+const SERVICES = [
+  ['Área de Instalaciones', '/servicios/area-de-instalaciones'],
+  ['Área de Mantención', '/servicios/area-de-mantencion'],
+  ['Renovación de Centrales Térmicas', '/servicios/renovacion-de-centrales-termicas'],
+  ['Generación de Proyectos', '/servicios/generacion-de-proyectos'],
+]
+
+const COMPANY = [
+  ['Quiénes Somos', '/quienes-somos'],
+  ['Proyectos', '/proyectos'],
+  ['Noticias', '/noticias'],
+  ['Contacto', '/contacto'],
+  ['Política de Privacidad', '/politica-de-privacidad'],
+]
+
+function Column({ title, links }: { title: string; links: string[][] }) {
+  return (
+    <div>
+      <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-neb-gold mb-4">{title}</h2>
+      <ul>
+        {links.map(([label, href]) => (
+          <li key={href}>
+            <Link href={href} className="inline-block py-1.5 text-sm text-gray-400 hover:text-white transition-colors">{label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white border-t border-neb-dark-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Brand */}
+    <footer className="relative bg-black text-white border-t border-white/10">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neb-gold to-transparent" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-28 md:pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] gap-10">
           <div>
-            <Image
-              src="/Logo NEB Chile oscuro.jpg"
-              alt="NEB Chile"
-              width={140}
-              height={49}
-              className="h-12 w-auto mb-4"
-            />
-            <p className="text-gray-400 text-sm leading-relaxed">
-              NEB Chile es una empresa que se dedica al rubro de la instalación de Manejo de aire y Climatización en los edificios. Contamos con ingenieros expertos en la industria, desde la génesis del proyecto hasta una futura posventa y mantención.
+            <Image src="/Logo NEB Chile oscuro.jpg" alt="NEB Chile" width={140} height={62} className="h-14 w-auto mb-5 mix-blend-lighten" />
+            <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
+              Ingeniería en climatización para edificios: desde la génesis del proyecto hasta la posventa y mantención.
             </p>
           </div>
-
-          {/* Links */}
+          <Column title="Servicios" links={SERVICES} />
+          <Column title="Empresa" links={COMPANY} />
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-neb-gold mb-4">Navegación</h3>
-            <ul className="space-y-2">
-              {[
-                ['Home', '/'],
-                ['Quiénes Somos', '/quienes-somos'],
-                ['Servicios', '/servicios'],
-                ['Proyectos', '/proyectos/instalaciones'],
-                ['Noticias', '/noticias'],
-                ['Contacto', '/contacto'],
-                ['Política de Privacidad', '/politica-de-privacidad'],
-              ].map(([label, href]) => (
-                <li key={href}>
-                  <Link href={href} className="text-gray-400 hover:text-neb-gold text-sm transition-colors">
-                    {label}
-                  </Link>
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-neb-gold mb-4">Contacto</h2>
+            <ul>
+              {CONTACT.map((c) => (
+                <li key={c.href}>
+                  <a href={c.href} className="flex items-center gap-3 py-2 text-sm text-gray-300 hover:text-neb-gold transition-colors">
+                    <Icon name={c.icon} className="w-4 h-4 text-neb-gold" />
+                    {c.label}
+                  </a>
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-neb-gold mb-4">Contacto</h3>
-            <ul className="space-y-3 text-sm text-gray-400">
-              <li>
-                <a href="mailto:servicios@nebchile.cl" className="hover:text-neb-gold transition-colors">
-                  servicios@nebchile.cl
+            <div className="flex flex-wrap gap-2 mt-5">
+              {['LinkedIn', 'Facebook', 'Instagram'].map((n) => (
+                <a key={n} href={n === 'LinkedIn' ? 'https://www.linkedin.com/company/nebchile' : `https://www.${n.toLowerCase()}.com/nebchile`} target="_blank" rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-full border border-white/15 text-xs text-gray-300 hover:border-neb-gold hover:text-neb-gold transition-colors">
+                  {n}
                 </a>
-              </li>
-              <li>
-                <a href="tel:+56964941468" className="hover:text-neb-gold transition-colors">
-                  +56 9 6494 1468
-                </a>
-              </li>
-              <li>
-                <a href="https://wa.me/56964941468" target="_blank" rel="noopener noreferrer"
-                  className="hover:text-neb-gold transition-colors">
-                  WhatsApp
-                </a>
-              </li>
-            </ul>
-            <div className="flex space-x-4 mt-6">
-              <a href="https://www.linkedin.com/company/nebchile" target="_blank" rel="noopener noreferrer"
-                className="text-gray-500 hover:text-neb-gold transition-colors text-sm">LinkedIn</a>
-              <a href="https://www.facebook.com/nebchile" target="_blank" rel="noopener noreferrer"
-                className="text-gray-500 hover:text-neb-gold transition-colors text-sm">Facebook</a>
-              <a href="https://www.instagram.com/nebchile" target="_blank" rel="noopener noreferrer"
-                className="text-gray-500 hover:text-neb-gold transition-colors text-sm">Instagram</a>
+              ))}
             </div>
           </div>
         </div>
-
-        <div className="border-t border-neb-dark-border mt-10 pt-6 text-center text-xs text-gray-600">
+        <div className="border-t border-white/10 mt-12 pt-6 text-xs text-gray-500">
           © {new Date().getFullYear()} NEB Chile SpA. Todos los derechos reservados.
         </div>
       </div>

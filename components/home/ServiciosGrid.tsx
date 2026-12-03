@@ -40,7 +40,7 @@ export default function ServiciosGrid() {
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-neb-gold" />
-              <span className="text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">Servicios</span>
+              <span className="text-neb-gold-ink dark:text-neb-gold text-xs font-bold uppercase tracking-[0.2em]">Servicios</span>
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-neb-black dark:text-white leading-tight">
               Soluciones integrales en climatización
@@ -51,7 +51,7 @@ export default function ServiciosGrid() {
           </div>
           <Link
             href="/servicios"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-neb-gold group self-start lg:self-auto"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-neb-gold-ink dark:text-neb-gold group self-start lg:self-auto"
           >
             <span className="gold-underline">Ver todos los servicios</span>
             <span className="arrow-slide inline-block">→</span>
@@ -71,10 +71,10 @@ export default function ServiciosGrid() {
                     alt={s.title}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="img-zoom object-cover opacity-70 group-hover:opacity-90 transition-opacity duration-500"
+                    className="img-zoom object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
 
                 <div className="absolute top-5 left-5 flex items-center gap-2">
                   <span className="text-[11px] font-mono text-neb-gold tracking-wider">
@@ -90,7 +90,7 @@ export default function ServiciosGrid() {
                   <h3 className="text-xl font-bold text-white mb-2 leading-tight group-hover:text-neb-gold transition-colors">
                     {s.title}
                   </h3>
-                  <p className="text-sm text-gray-300 leading-relaxed max-h-0 group-hover:max-h-32 overflow-hidden opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <p className="text-sm text-gray-300 leading-relaxed ">
                     {s.desc}
                   </p>
                   <span className="block mt-4 h-px w-8 group-hover:w-24 bg-neb-gold transition-all duration-500" />

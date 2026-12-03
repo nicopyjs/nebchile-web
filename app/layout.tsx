@@ -1,8 +1,12 @@
 import type { Metadata } from 'next'
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { ThemeProvider } from '@/components/ThemeProvider'
+
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 
 export const metadata: Metadata = {
   title: {
@@ -20,17 +24,24 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className="dark" suppressHydrationWarning>
+    <html lang="es" className={`dark ${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         {/* Prevent flash of wrong theme */}
         <script dangerouslySetInnerHTML={{
           __html: `try{var t=localStorage.getItem('neb-theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){}`
         }} />
+        <noscript><style>{'.reveal{opacity:1}'}</style></noscript>
       </head>
       <body className="min-h-screen flex flex-col bg-white dark:bg-neb-dark-bg transition-colors duration-200">
         <ThemeProvider>
+          <a
+            href="#contenido"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-neb-gold focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-neb-black"
+          >
+            Saltar al contenido
+          </a>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="contenido" className="flex-1">{children}</main>
           <Footer />
           {/* WhatsApp floating button */}
           <a

@@ -5,6 +5,9 @@ import StatsStrip from '@/components/home/StatsStrip'
 import ServiciosGrid from '@/components/home/ServiciosGrid'
 import NoticiasGrid from '@/components/home/NoticiasGrid'
 import CtaFinal from '@/components/home/CtaFinal'
+import Marcas from '@/components/home/Marcas'
+import CasoDestacado from '@/components/home/CasoDestacado'
+import Proceso from '@/components/home/Proceso'
 
 export const metadata: Metadata = {
   title: 'NEB Chile | Ingeniería en Climatización',
@@ -16,9 +19,12 @@ export default function Home() {
   return (
     <>
       <HeroCarousel />
-      <ValueProps />
       <StatsStrip />
+      <Marcas />
       <ServiciosGrid />
+      <CasoDestacado />
+      <Proceso />
+      <ValueProps />
       <NoticiasGrid />
       <CtaFinal />
     </>

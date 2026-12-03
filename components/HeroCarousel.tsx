@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Icon from './Icon'
 
 type Slide = {
   eyebrow: string
@@ -14,8 +15,8 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     eyebrow: 'Mantención & Renovación',
-    title: 'MANTENCIÓN Y RENOVACIÓN DE SALAS DE CALDERA EN EDIFICIOS',
-    desc: 'Aseguramos que tu Caldera esté en las Mejores Condiciones. Ingenieros expertos en Climatización con Costos y Plazos Certeros.',
+    title: 'Mantención y renovación de salas de calderas en edificios',
+    desc: 'Ingenieros expertos en climatización que mantienen tu caldera en las mejores condiciones, con costos y plazos certeros.',
     image:
       '/images/posts/unwatermarked_Gemini_Generated_Image_ruf9v9ruf9v9ruf9.jpg',
     primary: { label: 'Contáctanos', href: '/contacto' },
@@ -23,7 +24,7 @@ const SLIDES: Slide[] = [
   },
   {
     eyebrow: 'Casos de éxito',
-    title: 'AHORRO DE HASTA 37% EN CONSUMO DE GAS',
+    title: '37% de ahorro en gas en el primer mes',
     desc: 'El cambio de la sala de calderas de Santos Dumont demostró cómo una renovación bien diseñada mejora eficiencia y reduce costos.',
     image:
       '/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.19.56_p._m..jpg',
@@ -32,7 +33,7 @@ const SLIDES: Slide[] = [
   },
   {
     eyebrow: 'Instalaciones',
-    title: 'CLIMATIZACIÓN PARA PROYECTOS EN CONSTRUCCIÓN',
+    title: 'Climatización para proyectos en construcción',
     desc: 'Desde la ingeniería hasta la entrega final: instalamos sistemas de climatización en edificios residenciales y comerciales.',
     image: '/images/posts/53049.png',
     primary: { label: 'Ver servicios', href: '/servicios/area-de-instalaciones' },
@@ -40,7 +41,7 @@ const SLIDES: Slide[] = [
   },
   {
     eyebrow: 'Tecnología',
-    title: 'INTERCAMBIADORES DE CALOR DE ALTA EFICIENCIA',
+    title: 'Intercambiadores de calor de alta eficiencia',
     desc: 'Renovamos tu Central Térmica con la mejor tecnología del mercado para máxima eficiencia energética.',
     image:
       '/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.09.37_p._m..png',
@@ -53,8 +54,14 @@ const SLIDE_DURATION = 6000
 
 export default function HeroCarousel() {
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [stopped, setStopped] = useState(false)
+  const paused = hovered || stopped
   const total = SLIDES.length
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setStopped(true)
+  }, [])
 
   useEffect(() => {
     if (paused) return
@@ -70,8 +77,8 @@ export default function HeroCarousel() {
   return (
     <section
       className="relative bg-neb-black dark:bg-neb-dark-bg text-white overflow-hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       aria-roledescription="carousel"
     >
       {/* Background layers */}
@@ -98,31 +105,31 @@ export default function HeroCarousel() {
       <div className="absolute -bottom-32 -right-32 w-[480px] h-[480px] rounded-full bg-neb-gold/10 blur-3xl pointer-events-none z-0" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[600px] md:h-[640px] lg:h-[720px] flex flex-col justify-center">
-        <div className="max-w-2xl" key={`content-${index}`}>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[640px] lg:min-h-[720px] pt-16 pb-28 px-4 sm:px-20 lg:px-24 flex flex-col justify-center">
+        <div className="max-w-3xl" key={`content-${index}`}>
           <div className="hero-fade-up inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neb-gold/15 border border-neb-gold/30 text-neb-gold text-xs font-semibold uppercase tracking-wider mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-neb-gold animate-pulse" />
             {slide.eyebrow}
           </div>
           <h1
-            className="hero-fade-up delay-1 text-4xl lg:text-5xl font-bold leading-tight mb-6"
+            className="hero-fade-up delay-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] mb-6"
             style={{ textWrap: 'balance' } as React.CSSProperties}
           >
             {slide.title}
           </h1>
-          <p className="hero-fade-up delay-2 text-xl text-gray-300 mb-10 leading-relaxed max-w-xl">
+          <p className="hero-fade-up delay-2 text-lg lg:text-xl text-gray-200 mb-10 leading-relaxed max-w-xl">
             {slide.desc}
           </p>
           <div className="hero-fade-up delay-3 flex flex-col sm:flex-row gap-4">
             <Link
               href={slide.primary.href}
-              className="inline-block bg-neb-gold text-neb-black font-semibold px-8 py-4 rounded-lg hover:bg-neb-gold-dark transition-colors text-center"
+              className="inline-block bg-neb-gold text-neb-black font-semibold px-8 py-4 rounded-full hover:bg-neb-gold-light transition-colors text-center"
             >
               {slide.primary.label}
             </Link>
             <Link
               href={slide.secondary.href}
-              className="inline-block border-2 border-neb-gold text-neb-gold font-semibold px-8 py-4 rounded-lg hover:bg-neb-gold hover:text-neb-black transition-colors text-center"
+              className="inline-block border border-white/40 bg-white/5 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-full hover:border-neb-gold hover:text-neb-gold transition-colors text-center"
             >
               {slide.secondary.label}
             </Link>
@@ -143,7 +150,7 @@ export default function HeroCarousel() {
       <button
         onClick={prev}
         aria-label="Slide anterior"
-        className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/40 hover:bg-neb-gold hover:text-neb-black text-white backdrop-blur-sm border border-white/20 flex items-center justify-center transition-colors"
+        className="hidden sm:flex absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/40 hover:bg-neb-gold hover:text-neb-black text-white backdrop-blur-sm border border-white/20 items-center justify-center transition-colors"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="w-5 h-5">
           <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -152,7 +159,7 @@ export default function HeroCarousel() {
       <button
         onClick={next}
         aria-label="Slide siguiente"
-        className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/40 hover:bg-neb-gold hover:text-neb-black text-white backdrop-blur-sm border border-white/20 flex items-center justify-center transition-colors"
+        className="hidden sm:flex absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/40 hover:bg-neb-gold hover:text-neb-black text-white backdrop-blur-sm border border-white/20 items-center justify-center transition-colors"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="w-5 h-5">
           <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -160,9 +167,9 @@ export default function HeroCarousel() {
       </button>
 
       {/* Dots */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
         {SLIDES.map((_, i) => (
-          <button key={i} onClick={() => go(i)} aria-label={`Ir al slide ${i + 1}`} className="group relative">
+          <button key={i} onClick={() => go(i)} aria-label={`Ir al slide ${i + 1}`} className="group relative py-5">
             <span
               className={
                 'block h-1 rounded-full transition-all duration-300 ' +
@@ -172,18 +179,26 @@ export default function HeroCarousel() {
             {i === index && !paused && (
               <span
                 key={`prog-${index}`}
-                className="absolute inset-y-0 left-0 h-1 rounded-full bg-neb-gold hero-progress"
+                className="absolute top-5 left-0 h-1 rounded-full bg-neb-gold hero-progress"
                 style={{ width: '100%', ['--dur' as any]: `${SLIDE_DURATION}ms` }}
               />
             )}
             {i === index && paused && (
               <span
-                className="absolute inset-y-0 left-0 h-1 rounded-full bg-neb-gold"
+                className="absolute top-5 left-0 h-1 rounded-full bg-neb-gold"
                 style={{ width: '100%' }}
               />
             )}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={() => setStopped(!stopped)}
+          aria-label={stopped ? 'Reanudar carrusel' : 'Pausar carrusel'}
+          className="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-white hover:border-neb-gold hover:text-neb-gold transition-colors"
+        >
+          <Icon name={stopped ? 'play' : 'pause'} className="w-4 h-4" />
+        </button>
       </div>
     </section>
   )

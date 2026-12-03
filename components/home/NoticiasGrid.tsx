@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import Reveal from '@/components/Reveal'
-import { getPosts } from '@/lib/posts'
+import { getPosts, formatDate } from '@/lib/posts'
 
 export default function NoticiasGrid() {
   const latestPosts = getPosts().slice(0, 3)
@@ -19,7 +19,7 @@ export default function NoticiasGrid() {
           </div>
           <Link
             href="/noticias"
-            className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-neb-gold group"
+            className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-neb-gold-ink dark:text-neb-gold group"
           >
             <span className="gold-underline">Ver todas</span>
             <span className="arrow-slide inline-block">→</span>
@@ -43,8 +43,8 @@ export default function NoticiasGrid() {
                       className="img-zoom object-cover"
                     />
                     {post.date && (
-                      <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-sm text-white text-xs font-mono">
-                        {String(post.date).slice(0, 10)}
+                      <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-sm text-white text-xs font-medium">
+                        {formatDate(post.date)}
                       </div>
                     )}
                   </div>

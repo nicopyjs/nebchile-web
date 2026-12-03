@@ -53,7 +53,17 @@ export default async function BlogPost({ params }: Props) {
   const renderedBlocks: React.ReactNode[] = []
   let liBuffer: PostBlock[] = []
 
-  post.content.forEach((block, idx) => {
+  // Limpia restos de la migración desde HubSpot sin modificar el contenido original
+  const fin = post.content.findIndex((b) => b.text.trim() === 'Publicaciones relacionadas')
+  const blocks: PostBlock[] = (fin >= 0 ? post.content.slice(0, fin) : post.content)
+    .filter((b) => b.type !== 'h1' && !b.text.startsWith('No te pierdas esta noticia relacionada'))
+    .flatMap((b) =>
+      b.type === 'p'
+        ? b.text.replace(/([a-záéíóúñ%\d”)]\.)(?=[A-ZÁÉÍÓÚÑ¿¡“])/g, '$1\n').split('\n').map((text) => ({ type: b.type, text }))
+        : [b]
+    )
+
+  blocks.forEach((block, idx) => {
     if (block.type === 'li') {
       liBuffer.push(block)
     } else {
@@ -77,7 +87,7 @@ export default async function BlogPost({ params }: Props) {
   }
 
   return (
-    <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
       {/* Breadcrumb */}
       <nav className="text-sm text-gray-500 dark:text-gray-400 mb-8">
         <Link href="/noticias" className="hover:text-neb-gold transition-colors">Noticias</Link>
@@ -88,9 +98,9 @@ export default async function BlogPost({ params }: Props) {
       {/* Header */}
       <header className="mb-10">
         {post.date && <p className="text-sm text-gray-400 mb-3">{formatDate(post.date)}</p>}
-        <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white leading-tight mb-6">{post.title}</h1>
+        <h1 className="text-3xl lg:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-8">{post.title}</h1>
         {post.featuredImage && (
-          <div className="relative w-full h-72 rounded-xl overflow-hidden bg-gray-100 dark:bg-neb-dark-surface">
+          <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-3xl overflow-hidden bg-gray-100 dark:bg-neb-dark-surface">
             <Image
               src={post.featuredImage}
               alt={post.title}
@@ -104,7 +114,7 @@ export default async function BlogPost({ params }: Props) {
       </header>
 
       {/* Content */}
-      <div className="mb-14">
+      <div className="mb-14 text-lg">
         {renderedBlocks}
       </div>
 

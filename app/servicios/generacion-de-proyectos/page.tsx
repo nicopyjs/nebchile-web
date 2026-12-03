@@ -33,7 +33,7 @@ export default function GeneracionProyectos() {
         titleStart="Generación de"
         titleGold="Proyectos"
         subtitle="Desde la ingeniería y diseño hasta la entrega final del proyecto, acompañamos a nuestros clientes en cada etapa con asesoría técnica de alto nivel."
-        image="/images/general/nebchile-heads-2.jpg"
+        image="/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.09.37_p._m..png"
         imagePosition="center 30%"
       />
       <ServiceFeaturePoints items={FEATURE_POINTS} />

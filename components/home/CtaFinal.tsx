@@ -14,7 +14,7 @@ export default function CtaFinal() {
         <Reveal className="text-center">
           <div className="inline-flex items-center gap-3 mb-6">
             <span className="w-10 h-px bg-neb-black/50" />
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-neb-black/70">Cotización gratis</span>
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-neb-black/70">Sin compromiso</span>
             <span className="w-10 h-px bg-neb-black/50" />
           </div>
           <h2
@@ -26,7 +26,7 @@ export default function CtaFinal() {
             tu sala de calderas?
           </h2>
           <p className="text-neb-black/75 text-lg lg:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
-            Visitamos, diagnosticamos y te entregamos una propuesta con costos y plazos certeros. Sin compromiso.
+            Visitamos, diagnosticamos y te entregamos una propuesta con costos y plazos certeros.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

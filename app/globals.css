@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   --neb-gold: #D4A800;
@@ -14,7 +13,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  @apply font-sans antialiased;
   @apply bg-white text-gray-900 dark:bg-neb-dark-bg dark:text-gray-100 transition-colors duration-200;
 }
 
@@ -115,4 +114,23 @@ body {
 .num-outline {
   -webkit-text-stroke: 1.5px #D4A800;
   color: transparent;
+}
+
+/* ============================================================
+   Tipografía, accesibilidad y movimiento reducido
+   ============================================================ */
+h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; }
+h1, h2 { letter-spacing: -0.02em; text-wrap: balance; }
+
+:focus-visible { outline: 3px solid var(--neb-gold); outline-offset: 3px; }
+section[id], main { scroll-margin-top: 6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

@@ -62,7 +62,7 @@ const SERVICIOS = [
     titleStart: 'Generación de',
     titleGold: 'Proyectos',
     href: '/servicios/generacion-de-proyectos',
-    img: '/images/general/nebchile-heads-2.jpg',
+    img: '/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.09.37_p._m..png',
     desc: 'Desde la ingeniería y diseño hasta la entrega final, acompañamos cada etapa del proyecto.',
     items: ['Ingeniería técnica', 'Diseño a medida', 'Ejecución en obra', 'Entrega documentada'],
   },

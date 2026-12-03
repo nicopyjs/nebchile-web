@@ -13,6 +13,7 @@ const config: Config = {
           gold: '#D4A800',
           'gold-light': '#F5C842',
           'gold-dark': '#A88500',
+          'gold-ink': '#7A6000', // dorado legible sobre fondos claros
           black: '#111111',
           'dark-bg': '#0d0d0d',
           'dark-surface': '#1a1a1a',
@@ -26,7 +27,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
       },
     },
   },

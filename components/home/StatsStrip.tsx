@@ -4,7 +4,7 @@ import AnimatedCounter from '@/components/AnimatedCounter'
 const STATS = [
   { value: 10, suffix: '+', label: 'Años de experiencia' },
   { value: 50, suffix: '+', label: 'Proyectos entregados' },
-  { value: 37, suffix: '%', label: 'Ahorro promedio en gas' },
+  { value: 37, suffix: '%', label: 'Ahorro en gas, caso Santos Dumont' },
   { value: 24, suffix: '/7', label: 'Servicio técnico' },
 ]
 
