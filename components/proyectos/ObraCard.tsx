@@ -14,8 +14,8 @@ export default function ObraCard({ obra }: { obra: Obra }) {
   return (
     <article className="h-full overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-neb-black">
       <div className="relative aspect-[4/3] bg-black">
-        <Image key={obra.fotos[i]} src={obra.fotos[i]} alt={`Obra ${obra.nombre}, foto ${i + 1} de ${total}`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-        <span className="absolute top-3 right-3 rounded-md bg-neb-gold px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-neb-black">{obra.constructora}</span>
+        <Image key={obra.fotos[i]} src={obra.fotos[i]} alt={`${obra.nombre}, foto ${i + 1} de ${total}`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+        {obra.constructora && <span className="absolute top-3 right-3 rounded-md bg-neb-gold px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-neb-black">{obra.constructora}</span>}
         {total > 1 && (
           <>
             <button type="button" onClick={() => mover(-1)} aria-label={`Foto anterior de ${obra.nombre}`} className={`${boton} left-3`}>
@@ -30,6 +30,7 @@ export default function ObraCard({ obra }: { obra: Obra }) {
       </div>
       <div className="p-5">
         <h3 className="text-lg font-bold text-neb-black dark:text-white">{obra.nombre}</h3>
+        {obra.detalle && <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{obra.detalle}</p>}
         {obra.pisos && <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{obra.pisos} · {obra.deptos} departamentos</p>}
         {obra.sistemas && <p className="mt-3 border-t border-gray-100 dark:border-white/10 pt-3 text-sm text-gray-600 dark:text-gray-400">{obra.sistemas}</p>}
       </div>

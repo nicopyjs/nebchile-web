@@ -1,5 +1,5 @@
 // Obras de la unidad compartida INSTALACIONES. Para mover una obra de estado, cambiarla de lista.
-export type Obra = { nombre: string; constructora: string; fotos: string[]; pisos?: string; deptos?: string; sistemas?: string }
+export type Obra = { nombre: string; constructora?: string; fotos: string[]; pisos?: string; deptos?: string; sistemas?: string; detalle?: string }
 type ObraSinFoto = { nombre: string; constructora: string }
 
 export const EN_EJECUCION: Obra[] = [
@@ -18,6 +18,24 @@ export const EN_EJECUCION: Obra[] = [
     "constructora": "ICF",
     "fotos": [
       "/images/instalaciones/eco-florida-1.jpg"
+    ]
+  },
+  {
+    "nombre": "Lo Ovalle",
+    "constructora": "Santolaya",
+    "fotos": [
+      "/images/instalaciones/lo-ovalle-1.jpg",
+      "/images/instalaciones/lo-ovalle-2.jpg",
+      "/images/instalaciones/lo-ovalle-3.jpg"
+    ]
+  },
+  {
+    "nombre": "Las Verbenas",
+    "constructora": "Santolaya",
+    "fotos": [
+      "/images/instalaciones/las-verbenas-1.jpg",
+      "/images/instalaciones/las-verbenas-2.jpg",
+      "/images/instalaciones/las-verbenas-3.jpg"
     ]
   }
 ]
@@ -40,15 +58,7 @@ export const EN_EJECUCION_SIN_FOTO: ObraSinFoto[] = [
     "constructora": "Altius"
   },
   {
-    "nombre": "Lo Ovalle",
-    "constructora": "Santolaya"
-  },
-  {
     "nombre": "Manuel Montt",
-    "constructora": "Santolaya"
-  },
-  {
-    "nombre": "Las Verbenas",
     "constructora": "Santolaya"
   },
   {
@@ -274,6 +284,15 @@ export const FINALIZADAS: Obra[] = [
       "/images/instalaciones/cerrillos-ii-1.jpg",
       "/images/instalaciones/cerrillos-ii-2.jpg"
     ]
+  },
+  {
+    "nombre": "Casa Rapel",
+    "constructora": "Santolaya",
+    "fotos": [
+      "/images/instalaciones/casa-rapel-1.jpg",
+      "/images/instalaciones/casa-rapel-2.jpg",
+      "/images/instalaciones/casa-rapel-3.jpg"
+    ]
   }
 ]
 
@@ -281,10 +300,6 @@ export const FINALIZADAS_SIN_FOTO: ObraSinFoto[] = [
   {
     "nombre": "Hipódromo",
     "constructora": "Santa Fe"
-  },
-  {
-    "nombre": "Casa Rapel",
-    "constructora": "Santolaya"
   },
   {
     "nombre": "Mayor Abe",
