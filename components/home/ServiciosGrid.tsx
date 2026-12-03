@@ -14,7 +14,7 @@ const SERVICIOS = [
     href: '/servicios/area-de-mantencion',
     desc: 'Mantenemos tus sistemas en perfecto estado de funcionamiento.',
     image:
-      '/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.19.56_p._m..png',
+      '/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.19.56_p._m..jpg',
   },
   {
     title: 'Renovación de Centrales Térmicas',
@@ -28,7 +28,7 @@ const SERVICIOS = [
     href: '/servicios/generacion-de-proyectos',
     desc: 'Desde la ingeniería hasta la entrega final del proyecto.',
     image:
-      '/images/posts/unwatermarked_Gemini_Generated_Image_ruf9v9ruf9v9ruf9.png',
+      '/images/posts/unwatermarked_Gemini_Generated_Image_ruf9v9ruf9v9ruf9.jpg',
   },
 ]
 

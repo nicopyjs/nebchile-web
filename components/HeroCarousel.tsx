@@ -17,7 +17,7 @@ const SLIDES: Slide[] = [
     title: 'MANTENCIÓN Y RENOVACIÓN DE SALAS DE CALDERA EN EDIFICIOS',
     desc: 'Aseguramos que tu Caldera esté en las Mejores Condiciones. Ingenieros expertos en Climatización con Costos y Plazos Certeros.',
     image:
-      '/images/posts/unwatermarked_Gemini_Generated_Image_ruf9v9ruf9v9ruf9.png',
+      '/images/posts/unwatermarked_Gemini_Generated_Image_ruf9v9ruf9v9ruf9.jpg',
     primary: { label: 'Contáctanos', href: '/contacto' },
     secondary: { label: 'Quiénes Somos', href: '/quienes-somos' },
   },
@@ -26,7 +26,7 @@ const SLIDES: Slide[] = [
     title: 'AHORRO DE HASTA 37% EN CONSUMO DE GAS',
     desc: 'El cambio de la sala de calderas de Santos Dumont demostró cómo una renovación bien diseñada mejora eficiencia y reduce costos.',
     image:
-      '/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.19.56_p._m..png',
+      '/images/posts/Captura_de_pantalla_2025-01-15_a_la(s)_5.19.56_p._m..jpg',
     primary: { label: 'Ver casos', href: '/proyectos/mantenciones' },
     secondary: { label: 'Renovaciones', href: '/servicios/renovacion-de-centrales-termicas' },
   },

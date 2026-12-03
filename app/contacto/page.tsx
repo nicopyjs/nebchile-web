@@ -16,7 +16,7 @@ export default function Contacto() {
         <div>
           <form action="https://formsubmit.co/servicios@nebchile.cl" method="POST" className="space-y-5">
             <input type="hidden" name="_subject" value="Nuevo contacto desde nebchile.cl" />
-            <input type="hidden" name="_next" value="/gracias" />
+            <input type="hidden" name="_next" value="https://nebchile-web.pages.dev/gracias" />
             <input type="hidden" name="_captcha" value="false" />
             <div>
               <label htmlFor="nombre" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nombre *</label>
